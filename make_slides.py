@@ -186,6 +186,16 @@ tx(sl, "화면은 왼쪽 필터, 위쪽 KPI 4개, 아래쪽 탭 4개로 나뉩�
    0.55, 2.6, 5.7, 4, 15)
 sl.shapes.add_picture("slides/c_daily.png", Inches(7.1), Inches(1.8), width=Inches(6.0))
 
+# 실행 화면 (실제 앱 스크린샷)
+sl = base("실행 화면", "실제 실행 화면")
+pic = sl.shapes.add_picture("slides/app_screenshot.png", Inches(0.55), Inches(1.9), width=Inches(8.4))
+pic.line.color.rgb = CHEV[2]
+pic.line.width = Pt(1)
+tx(sl, ["내 컴퓨터(localhost)에서 Streamlit으로 직접 실행한 화면입니다.",
+        "왼쪽 필터를 바꾸면 KPI와 표가 바로 바뀝니다.",
+        "이 화면은 장기 대기 기준을 18시간으로 맞춘 상태라, 18시간 넘게 기다린 배가 560척으로 나옵니다."],
+   9.35, 2.3, 3.5, 4, 14, bullet=True, sp=12)
+
 # 10 결과 화면
 sl = base("결과 화면", "분석 결과")
 for k, (p, c) in enumerate([("slides/c_port.png", "항구별 평균 대기시간"), ("slides/c_daily.png", "일별 추이 (7일 이동평균)"),
